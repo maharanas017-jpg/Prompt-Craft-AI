@@ -1,0 +1,6 @@
+{
+  "name": "PromptCraft AI",
+  "description": "Generate, preview, refine, and download fully functional websites and apps instantly from a single prompt.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
