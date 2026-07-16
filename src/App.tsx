@@ -86,6 +86,57 @@ const LOADING_STEPS = [
   "Finalizing rendering variables..."
 ];
 
+function AdBanner() {
+  const iframeHtml = `
+    <!DOCTYPE html>
+    <html>
+      <head>
+        <meta charset="UTF-8">
+        <style>
+          body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: transparent;
+            overflow: hidden;
+          }
+        </style>
+      </head>
+      <body>
+        <script type="text/javascript">
+          atOptions = {
+            'key' : '5646e56d66553bb75d82e532b35661fd',
+            'format' : 'iframe',
+            'height' : 50,
+            'width' : 320,
+            'params' : {}
+          };
+        </script>
+        <script type="text/javascript" src="https://www.highperformanceformat.com/5646e56d66553bb75d82e532b35661fd/invoke.js"></script>
+      </body>
+    </html>
+  `;
+
+  return (
+    <div className="flex flex-col items-center justify-center p-3.5 bg-[#0e1424] rounded-2xl border border-slate-800/80 my-3 shadow-md shadow-black/25 shrink-0">
+      <span className="text-[9px] font-mono tracking-widest uppercase text-slate-500 mb-1.5 font-bold">Sponsored Partner</span>
+      <div className="w-[320px] h-[50px] overflow-hidden rounded bg-black/40 flex items-center justify-center border border-slate-800/60 shadow-inner">
+        <iframe
+          srcDoc={iframeHtml}
+          width="320"
+          height="50"
+          scrolling="no"
+          frameBorder="0"
+          className="border-none overflow-hidden"
+          title="Advertisement"
+        />
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
   const [prompt, setPrompt] = useState("");
   const [model, setModel] = useState("gemini-3.5-flash");
@@ -697,6 +748,9 @@ export default function App() {
               </div>
             </div>
           )}
+
+          {/* Sponsored Ad Banner */}
+          <AdBanner />
 
         </div>
 
